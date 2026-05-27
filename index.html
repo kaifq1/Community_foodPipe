@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pause for Paws 🐾</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF6B35;
+    --yellow: #FFD23F;
+    --warm: #FFF3E0;
+    --brown: #5C3D2E;
+    --cream: #FFFDF7;
+    --green: #4CAF50;
+    --pink: #FF6B9D;
+    --teal: #00BCD4;
+    --dark: #2C1810;
+    --card-shadow: 0 8px 32px rgba(92,61,46,0.13);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(255,253,247,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--yellow);
+    padding: 0.75rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.5rem; font-weight: 800;
+    color: var(--orange);
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .nav-logo span { color: var(--brown); }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--brown);
+    font-weight: 700; font-size: 0.9rem;
+    padding: 0.3rem 0.8rem; border-radius: 20px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { background: var(--yellow); color: var(--dark); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #FFF8F0 0%, #FFE0CC 50%, #FFF3E0 100%);
+    display: flex; align-items: center; justify-content: center;
+    padding: 7rem 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-paw {
+    position: absolute;
+    font-size: 8rem; opacity: 0.06;
+    animation: float 6s ease-in-out infinite;
+    user-select: none;
+  }
+  .hero-bg-paw:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+  .hero-bg-paw:nth-child(2) { top: 60%; left: 80%; animation-delay: 2s; font-size: 5rem; }
+  .hero-bg-paw:nth-child(3) { top: 30%; left: 90%; animation-delay: 4s; font-size: 6rem; }
+  .hero-bg-paw:nth-child(4) { top: 80%; left: 10%; animation-delay: 1s; font-size: 4rem; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+  }
+
+  .hero-inner {
+    max-width: 860px; text-align: center; position: relative; z-index: 2;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--brown);
+    font-weight: 800; font-size: 0.85rem;
+    padding: 0.4rem 1.2rem; border-radius: 30px;
+    margin-bottom: 1.5rem;
+    animation: popIn 0.6s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .hero h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+    animation: slideUp 0.8s ease both 0.2s;
+  }
+  .hero h1 .highlight { color: var(--orange); display: inline-block; }
+  .hero h1 .highlight2 { color: var(--pink); }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--brown);
+    max-width: 620px; margin: 0 auto 2.5rem;
+    line-height: 1.7; font-weight: 600;
+    animation: slideUp 0.8s ease both 0.4s;
+  }
+  .hero-sub strong { color: var(--orange); }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--orange);
+    color: white; font-weight: 800; font-size: 1.1rem;
+    padding: 0.9rem 2.5rem; border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(255,107,53,0.4);
+    transition: all 0.25s;
+    animation: slideUp 0.8s ease both 0.6s;
+  }
+  .hero-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(255,107,53,0.5); }
+
+  .hero-stat-row {
+    display: flex; justify-content: center; gap: 2rem; margin-top: 3rem; flex-wrap: wrap;
+    animation: slideUp 0.8s ease both 0.8s;
+  }
+  .hero-stat {
+    background: white; border-radius: 16px;
+    padding: 0.8rem 1.5rem; text-align: center;
+    box-shadow: var(--card-shadow);
+  }
+  .hero-stat .num {
+    font-family: 'Baloo 2', cursive; font-size: 1.6rem; font-weight: 800;
+    color: var(--orange);
+  }
+  .hero-stat .label { font-size: 0.78rem; color: var(--brown); font-weight: 700; }
+
+  @keyframes slideUp {
+    0% { transform: translateY(40px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+  /* SECTION COMMON */
+  section { padding: 5rem 2rem; }
+  .section-label {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--brown);
+    font-weight: 800; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 0.3rem 1rem; border-radius: 20px;
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800; color: var(--dark);
+    margin-bottom: 0.6rem; line-height: 1.2;
+  }
+  .section-sub { color: var(--brown); font-size: 1rem; font-weight: 600; max-width: 600px; line-height: 1.7; }
+
+  /* DOG GALLERY */
+  #dogs { background: var(--warm); }
+  .dogs-header { text-align: center; margin-bottom: 3rem; }
+
+  .dog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+  }
+
+  .dog-card {
+    border-radius: 20px; overflow: hidden;
+    background: white;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer; position: relative;
+  }
+  .dog-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(92,61,46,0.2); }
+
+  .dog-img-wrap {
+    width: 100%; height: 200px;
+    background: linear-gradient(135deg, #FFE0CC, #FFD23F);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; position: relative; overflow: hidden;
+  }
+  .dog-img-wrap .dog-emoji { transition: transform 0.3s; }
+  .dog-card:hover .dog-emoji { transform: scale(1.15); }
+
+  .dog-overlay {
+    position: absolute; inset: 0;
+    background: rgba(255,107,53,0.92);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s;
+    color: white; text-align: center; padding: 1rem;
+  }
+  .dog-card:hover .dog-overlay { opacity: 1; }
+  .dog-overlay .loc-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+  .dog-overlay .loc-name { font-family: 'Baloo 2', cursive; font-size: 1.1rem; font-weight: 800; }
+  .dog-overlay .loc-landmark { font-size: 0.85rem; font-weight: 600; margin-top: 0.3rem; opacity: 0.9; }
+  .dog-overlay .map-btn {
+    margin-top: 0.8rem;
+    background: white; color: var(--orange);
+    font-weight: 800; font-size: 0.8rem;
+    padding: 0.4rem 1rem; border-radius: 20px;
+    text-decoration: none; transition: all 0.2s;
+    display: inline-block;
+  }
+  .dog-overlay .map-btn:hover { background: var(--yellow); color: var(--dark); }
+
+  .dog-info { padding: 1rem 1.2rem; }
+  .dog-name {
+    font-family: 'Baloo 2', cursive; font-size: 1.1rem; font-weight: 800;
+    color: var(--dark);
+  }
+  .dog-tag {
+    display: inline-block; margin-top: 0.3rem;
+    background: var(--warm); color: var(--brown);
+    font-size: 0.75rem; font-weight: 700;
+    padding: 0.2rem 0.7rem; border-radius: 12px;
+  }
+  .dog-status {
+    float: right; margin-top: 0.3rem;
+    background: #E8F5E9; color: var(--green);
+    font-size: 0.75rem; font-weight: 800;
+    padding: 0.2rem 0.7rem; border-radius: 12px;
+  }
+
+  /* DESIGN THINKING , MINDMAP */
+  #process { background: var(--cream); }
+  .process-header { text-align: center; margin-bottom: 3rem; }
+
+  .mindmap-wrap {
+    max-width: 900px; margin: 0 auto;
+    position: relative;
+  }
+
+  /* Central node */
+  .mindmap {
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .mm-center {
+    background: var(--orange);
+    color: white;
+    font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 1.2rem;
+    border-radius: 50%; width: 130px; height: 130px;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    box-shadow: 0 8px 30px rgba(255,107,53,0.5);
+    z-index: 2; position: relative;
+    animation: pulse 3s ease-in-out infinite;
+    line-height: 1.2;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 30px rgba(255,107,53,0.5); }
+    50% { box-shadow: 0 8px 50px rgba(255,107,53,0.8); }
+  }
+
+  .mm-ring {
+    display: flex; gap: 1rem; justify-content: center;
+    flex-wrap: wrap; margin-top: 2.5rem;
+    position: relative;
+  }
+  .mm-ring::before {
+    content: '';
+    position: absolute; top: -2.5rem; left: 50%;
+    transform: translateX(-50%);
+    width: 2px; height: 2.5rem;
+    background: var(--orange); opacity: 0.4;
+  }
+
+  .mm-node {
+    background: white;
+    border-radius: 20px;
+    padding: 1.2rem 1rem;
+    width: 155px; text-align: center;
+    box-shadow: var(--card-shadow);
+    position: relative;
+    transition: transform 0.3s;
+    border-top: 4px solid var(--yellow);
+  }
+  .mm-node:hover { transform: translateY(-6px); }
+  .mm-node .step-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+  .mm-node .step-num {
+    font-family: 'Baloo 2', cursive; font-size: 0.7rem;
+    font-weight: 800; color: var(--orange); letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 0.3rem;
+  }
+  .mm-node .step-name {
+    font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 800; color: var(--dark);
+    margin-bottom: 0.4rem;
+  }
+  .mm-node .step-desc { font-size: 0.75rem; color: var(--brown); font-weight: 600; line-height: 1.5; }
+
+  .mm-node:nth-child(1) { border-color: #FF6B9D; }
+  .mm-node:nth-child(2) { border-color: var(--teal); }
+  .mm-node:nth-child(3) { border-color: #9C27B0; }
+  .mm-node:nth-child(4) { border-color: var(--orange); }
+  .mm-node:nth-child(5) { border-color: var(--green); }
+
+  .mm-connector {
+    position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+    width: 2px; height: 20px; background: var(--yellow); opacity: 0.6;
+  }
+
+  .mm-ideas {
+    margin-top: 2.5rem; text-align: center;
+  }
+  .mm-ideas-title {
+    font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 800;
+    color: var(--brown); margin-bottom: 1rem;
+  }
+  .mm-ideas-chips {
+    display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center;
+  }
+  .chip {
+    background: white; border: 2px solid var(--yellow);
+    color: var(--brown); font-size: 0.8rem; font-weight: 700;
+    padding: 0.35rem 0.9rem; border-radius: 20px;
+    transition: all 0.2s;
+  }
+  .chip:hover { background: var(--yellow); color: var(--dark); }
+
+  /* HOW IT WORKS */
+  #how { background: linear-gradient(160deg, #FFF3E0, #FFECCC); }
+  .how-header { text-align: center; margin-bottom: 3rem; }
+  .how-steps {
+    display: flex; gap: 2rem; max-width: 1000px;
+    margin: 0 auto; flex-wrap: wrap; justify-content: center;
+    position: relative;
+  }
+  .how-step {
+    flex: 1; min-width: 180px; max-width: 220px;
+    text-align: center;
+    position: relative;
+  }
+  .step-circle {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: var(--orange); color: white;
+    font-size: 2rem;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    box-shadow: 0 6px 20px rgba(255,107,53,0.4);
+    font-family: 'Baloo 2', cursive; font-weight: 800;
+    transition: transform 0.3s;
+  }
+  .how-step:hover .step-circle { transform: scale(1.1) rotate(5deg); }
+  .how-step h3 { font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 800; color: var(--dark); margin-bottom: 0.4rem; }
+  .how-step p { font-size: 0.82rem; color: var(--brown); font-weight: 600; line-height: 1.6; }
+  .step-arrow {
+    position: absolute; right: -1.2rem; top: 28px;
+    font-size: 1.5rem; color: var(--yellow);
+    font-weight: 900;
+  }
+
+  /* FOOD PIPE SECTION */
+  #pipe {
+    background: var(--brown);
+    color: white; text-align: center;
+    padding: 4rem 2rem;
+  }
+  .pipe-inner { max-width: 800px; margin: 0 auto; }
+  .pipe-badge {
+    display: inline-block; background: var(--yellow); color: var(--brown);
+    font-size: 0.75rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+    padding: 0.3rem 1rem; border-radius: 20px; margin-bottom: 1rem;
+  }
+  .pipe-inner h2 {
+    font-family: 'Baloo 2', cursive; font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800; margin-bottom: 1rem; line-height: 1.2;
+  }
+  .pipe-inner p {
+    font-size: 1rem; opacity: 0.85; line-height: 1.8; font-weight: 600; margin-bottom: 2rem;
+  }
+  .pipe-features {
+    display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+  }
+  .pipe-feat {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,210,63,0.4);
+    border-radius: 16px; padding: 1.2rem 1.5rem;
+    min-width: 160px; text-align: center;
+  }
+  .pipe-feat .feat-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+  .pipe-feat .feat-text { font-size: 0.85rem; font-weight: 700; opacity: 0.9; }
+
+  /* ABOUT */
+  #about { background: var(--warm); }
+  .about-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+  }
+  .about-photos {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  }
+  .photo-card {
+    border-radius: 20px; overflow: hidden;
+    background: white; box-shadow: var(--card-shadow);
+    transition: transform 0.3s;
+  }
+  .photo-card:hover { transform: scale(1.03); }
+  .photo-card img {
+    width: 100%; height: 180px; object-fit: cover;
+    display: block;
+  }
+  .photo-placeholder {
+    width: 100%; height: 180px;
+    background: linear-gradient(135deg, #FFE0CC, #FFD23F);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem;
+  }
+  .photo-card-wide {
+    grid-column: span 2;
+  }
+  .photo-card-wide .photo-placeholder { height: 200px; }
+  .photo-label {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.78rem; font-weight: 700; color: var(--brown);
+    text-align: center;
+  }
+  .about-text .section-title { margin-bottom: 1rem; }
+  .about-origin {
+    background: white; border-radius: 16px;
+    padding: 1.2rem; margin: 1.2rem 0;
+    border-left: 4px solid var(--orange);
+    font-size: 0.9rem; color: var(--brown); font-weight: 600; line-height: 1.7;
+  }
+  .team-cards {
+    display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;
+  }
+  .team-card {
+    flex: 1; min-width: 120px;
+    background: white; border-radius: 16px; padding: 1rem;
+    text-align: center; box-shadow: var(--card-shadow);
+    border-top: 3px solid var(--orange);
+    transition: transform 0.2s;
+  }
+  .team-card:hover { transform: translateY(-4px); }
+  .team-card:nth-child(2) { border-color: var(--pink); }
+  .team-card:nth-child(3) { border-color: var(--teal); }
+  .team-avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, #FFE0CC, #FFD23F);
+    margin: 0 auto 0.5rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+  }
+  .team-name { font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 800; color: var(--dark); }
+  .team-role { font-size: 0.72rem; color: var(--brown); font-weight: 700; margin-top: 0.2rem; }
+
+  /* ADOPT CTA */
+  #adopt {
+    background: linear-gradient(135deg, var(--orange), #FF8C55);
+    text-align: center; padding: 5rem 2rem; color: white;
+  }
+  #adopt h2 {
+    font-family: 'Baloo 2', cursive; font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800; margin-bottom: 1rem; line-height: 1.2;
+  }
+  #adopt p {
+    font-size: 1.1rem; opacity: 0.9; max-width: 500px; margin: 0 auto 2rem;
+    line-height: 1.7; font-weight: 600;
+  }
+  .adopt-btn {
+    display: inline-block;
+    background: white; color: var(--orange);
+    font-weight: 800; font-size: 1.1rem;
+    padding: 0.9rem 2.5rem; border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    transition: all 0.25s;
+  }
+  .adopt-btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 12px 30px rgba(0,0,0,0.25); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); color: white;
+    text-align: center; padding: 2.5rem 1rem;
+  }
+  .footer-logo {
+    font-family: 'Baloo 2', cursive; font-size: 1.6rem; font-weight: 800; color: var(--yellow);
+    margin-bottom: 0.5rem;
+  }
+  footer p { font-size: 0.85rem; opacity: 0.6; margin-top: 0.5rem; font-weight: 600; }
+  .footer-heart { color: var(--pink); }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .about-inner { grid-template-columns: 1fr; }
+    .about-photos { grid-template-columns: 1fr 1fr; }
+    .how-steps { flex-direction: column; align-items: center; }
+    .step-arrow { display: none; }
+    .mm-node { width: 140px; }
+  }
+
+  @media (max-width: 480px) {
+    .about-photos { grid-template-columns: 1fr; }
+    .photo-card-wide { grid-column: span 1; }
+    .mm-node { width: 130px; }
+    .hero-stat-row { gap: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🐾 <span>Pause</span>&nbsp;for&nbsp;<span>Paws</span></div>
+  <ul class="nav-links">
+    <li><a href="#dogs">Find a Dog</a></li>
+    <li><a href="#process">Our Journey</a></li>
+    <li><a href="#pipe">The Pipe</a></li>
+    <li><a href="#about">About Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-paw">🐾</div>
+  <div class="hero-bg-paw">🐶</div>
+  <div class="hero-bg-paw">🐾</div>
+  <div class="hero-bg-paw">🦴</div>
+
+  <div class="hero-inner">
+    <div class="hero-badge">🐾 Mumbai's Stray Dog Initiative</div>
+    <h1>
+      <span class="highlight">Support Stray Dogs</span> in Mumbai<br>
+      by Adopting Some <span class="highlight2">Adorable Little Friends!</span>
+    </h1>
+    <p class="hero-sub">
+      Just <strong>click on the pics</strong> to get info about where they are right now ,
+      and if one of them wags their way into your heart, you know what to do. 🐕
+    </p>
+    <a href="#dogs" class="hero-cta">🐶 Meet the Dogs</a>
+    <div class="hero-stat-row">
+      <div class="hero-stat">
+        <div class="num">80M+</div>
+        <div class="label">Stray Dogs in India</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">6+</div>
+        <div class="label">Feed Stations in Mumbai</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">0₹</div>
+        <div class="label">Cost to Care & Share</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOG GALLERY -->
+<section id="dogs">
+  <div class="dogs-header reveal">
+    <div class="section-label">📸 Live from the Streets</div>
+    <h2 class="section-title">Meet Your Future Best Friend</h2>
+    <p class="section-sub">These cuties were spotted near our Pause for Paws feeding stations. Hover over any card to find their exact location , then go say hello! 🐾</p>
+  </div>
+  <div class="dog-grid reveal">
+
+    <div class="dog-card">
+      <div class="dog-img-wrap">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJA-3-N7X_9YPH_k-wAMFTeBPK5lk8Y-xNkQ&s" alt="Biscuit">
+        <div class="dog-overlay">
+          <div class="loc-icon">📍</div>
+          <div class="loc-name">Lower Parel</div>
+          <div class="loc-landmark">Near Trump Tower, Senapati Bapat Marg</div>
+          <a href="https://maps.google.com/?q=Trump+Tower+Lower+Parel+Mumbai" target="_blank" class="map-btn">📍 Open in Maps</a>
+        </div>
+      </div>
+      <div class="dog-info">
+        <div class="dog-name">Biscuit</div>
+        <span class="dog-tag">🟡 Golden Indie</span>
+        <span class="dog-status">✅ Available</span>
+      </div>
+    </div>
+
+    <div class="dog-card">
+      <div class="dog-img-wrap" style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9)">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrhRAOvgUfnKmPDul5EzccySVkE2XnoU-2wg&s" alt="Mango">
+        <div class="dog-overlay">
+          <div class="loc-icon">📍</div>
+          <div class="loc-name">Bandra West</div>
+          <div class="loc-landmark">Near Carter Road Promenade</div>
+          <a href="https://maps.google.com/?q=Carter+Road+Bandra+Mumbai" target="_blank" class="map-btn">📍 Open in Maps</a>
+        </div>
+      </div>
+      <div class="dog-info">
+        <div class="dog-name">Mango</div>
+        <span class="dog-tag">🤍 White Indie</span>
+        <span class="dog-status">✅ Available</span>
+      </div>
+    </div>
+
+    <div class="dog-card">
+      <div class="dog-img-wrap" style="background:linear-gradient(135deg,#FFF3E0,#FFCCBC)">
+        <img src="https://www.shutterstock.com/image-photo/indian-pariah-dog-native-stand-260nw-1266565492.jpg" alt="">
+        <div class="dog-overlay">
+          <div class="loc-icon">📍</div>
+          <div class="loc-name">Andheri East</div>
+          <div class="loc-landmark">Near Marol Metro Station, MIDC</div>
+          <a href="https://maps.google.com/?q=Marol+Metro+Andheri+East+Mumbai" target="_blank" class="map-btn">📍 Open in Maps</a>
+        </div>
+      </div>
+      <div class="dog-info">
+        <div class="dog-name">Choco</div>
+        <span class="dog-tag">🟫 Brown Indie</span>
+        <span class="dog-status">✅ Available</span>
+      </div>
+    </div>
+
+    <div class="dog-card">
+      <div class="dog-img-wrap" style="background:linear-gradient(135deg,#F3E5F5,#E1BEE7)">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4pQ0SaHMxLraUc4QOESVIL3Vd16baord0rQ&s" alt="">
+        <div class="dog-overlay">
+          <div class="loc-icon">📍</div>
+          <div class="loc-name">Dadar West</div>
+          <div class="loc-landmark">Near Shivaji Park, Ranade Road</div>
+          <a href="https://maps.google.com/?q=Shivaji+Park+Dadar+Mumbai" target="_blank" class="map-btn">📍 Open in Maps</a>
+        </div>
+      </div>
+      <div class="dog-info">
+        <div class="dog-name">Oreo</div>
+        <span class="dog-tag">⚫ Black & White</span>
+        <span class="dog-status">✅ Available</span>
+      </div>
+    </div>
+
+    <div class="dog-card">
+      <div class="dog-img-wrap" style="background:linear-gradient(135deg,#E3F2FD,#BBDEFB)">
+        <img src="https://www.pdinsurance.co.nz/wp-content/uploads/2024/03/Indian-dog-breed-Kanni.jpg" alt="">
+        <div class="dog-overlay">
+          <div class="loc-icon">📍</div>
+          <div class="loc-name">Powai</div>
+          <div class="loc-landmark">Near Hiranandani Gardens, Central Ave</div>
+          <a href="https://maps.google.com/?q=Hiranandani+Powai+Mumbai" target="_blank" class="map-btn">📍 Open in Maps</a>
+        </div>
+      </div>
+      <div class="dog-info">
+        <div class="dog-name">Sunny</div>
+        <span class="dog-tag">🟠 Tan Indie</span>
+        <span class="dog-status">✅ Available</span>
+      </div>
+    </div>
+
+    <div class="dog-card">
+      <div class="dog-img-wrap" style="background:linear-gradient(135deg,#FCE4EC,#F8BBD0)">
+        <img src="https://cdn.shopify.com/s/files/1/0567/6941/3201/files/indie_fog_3_480x480.png?v=1701413124" alt="">
+        <div class="dog-overlay">
+          <div class="loc-icon">📍</div>
+          <div class="loc-name">Juhu</div>
+          <div class="loc-landmark">Near Juhu Beach, Vile Parle Road</div>
+          <a href="https://maps.google.com/?q=Juhu+Beach+Mumbai" target="_blank" class="map-btn">📍 Open in Maps</a>
+        </div>
+      </div>
+      <div class="dog-info">
+        <div class="dog-name">Coco</div>
+        <span class="dog-tag">🤎 Spotted Indie</span>
+        <span class="dog-status">✅ Available</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DESIGN THINKING MINDMAP -->
+<section id="process">
+  <div class="process-header reveal">
+    <div class="section-label">💡 Design Thinking Process</div>
+    <h2 class="section-title">How We Got Here</h2>
+    <p class="section-sub">Anieka and Imara followed the 5-stage Design Thinking process , from feeling the problem to building the solution. Here's the journey.</p>
+  </div>
+
+  <div class="mindmap-wrap reveal">
+    <div class="mindmap">
+      <div class="mm-center">Design<br>Thinking<br>🐾</div>
+
+      <div class="mm-ring">
+        <div class="mm-node">
+          <div class="mm-connector"></div>
+          <div class="step-icon">❤️</div>
+          <div class="step-num">Stage 1</div>
+          <div class="step-name">Empathise</div>
+          <div class="step-desc">Anieka & Imara watched stray dogs struggle daily , unfed, unseen, unloved. They felt the problem first.</div>
+        </div>
+        <div class="mm-node">
+          <div class="mm-connector"></div>
+          <div class="step-icon">🔍</div>
+          <div class="step-num">Stage 2</div>
+          <div class="step-name">Define</div>
+          <div class="step-desc">80M+ dogs in India lack consistent food. The real need: low-cost, scalable, mobile feeding + adoption bridge.</div>
+        </div>
+        <div class="mm-node">
+          <div class="mm-connector"></div>
+          <div class="step-icon">💡</div>
+          <div class="step-num">Stage 3</div>
+          <div class="step-name">Ideate</div>
+          <div class="step-desc">Brainstormed apps, feeding robots, community kitchens. The food pipe + camera combo emerged as the winner.</div>
+        </div>
+        <div class="mm-node">
+          <div class="mm-connector"></div>
+          <div class="step-icon">🔧</div>
+          <div class="step-num">Stage 4</div>
+          <div class="step-name">Prototype</div>
+          <div class="step-desc">Built a physical food pipe from PVC pipes, cardboard & recycled materials , colourful, visible, functional.</div>
+        </div>
+        <div class="mm-node">
+          <div class="mm-connector"></div>
+          <div class="step-icon">🧪</div>
+          <div class="step-num">Stage 5</div>
+          <div class="step-name">Test</div>
+          <div class="step-desc">Testing the pipe placement, camera angles, and website adoption flow , iterating with real feedback.</div>
+        </div>
+      </div>
+
+      <div class="mm-ideas">
+        <div class="mm-ideas-title">💬 Ideas explored along the way</div>
+        <div class="mm-ideas-chips">
+          <span class="chip">🤖 Feeding Robot</span>
+          <span class="chip">📱 Community App</span>
+          <span class="chip">🏠 Dog Shelters</span>
+          <span class="chip">📷 Camera Tracking</span>
+          <span class="chip">🗺️ Location Mapping</span>
+          <span class="chip">♻️ Recycled Materials</span>
+          <span class="chip">🌆 Urban Placement</span>
+          <span class="chip">🤝 Adoption Bridge</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="how-header reveal">
+    <div class="section-label">⚙️ How It Works</div>
+    <h2 class="section-title">Simple. Smart. Impactful.</h2>
+  </div>
+  <div class="how-steps reveal">
+    <div class="how-step">
+      <div class="step-circle">📦</div>
+      <h3>Food Pipe Installed</h3>
+      <p>Our handmade food pipe is set up at busy locations around Mumbai for easy access.</p>
+      <div class="step-arrow">→</div>
+    </div>
+    <div class="how-step">
+      <div class="step-circle">📸</div>
+      <h3>Camera Captures</h3>
+      <p>A camera on top snaps photos of dogs visiting the station throughout the day.</p>
+      <div class="step-arrow">→</div>
+    </div>
+    <div class="how-step">
+      <div class="step-circle">🌐</div>
+      <h3>Uploaded to Website</h3>
+      <p>Pictures auto-upload here with location tags so you know exactly where each dog is.</p>
+      <div class="step-arrow">→</div>
+    </div>
+    <div class="how-step">
+      <div class="step-circle">📍</div>
+      <h3>You Find Them</h3>
+      <p>Click any dog's photo to get the location landmark and navigate there yourself.</p>
+      <div class="step-arrow">→</div>
+    </div>
+    <div class="how-step">
+      <div class="step-circle">🏡</div>
+      <h3>Adopt & Love!</h3>
+      <p>Meet the dog in person, fall in love, and give them their forever home. 🐾</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOD PIPE SECTION -->
+<section id="pipe">
+  <div class="pipe-inner reveal">
+    <div class="pipe-badge">🔧 Our Invention</div>
+    <h2>The Pause for Paws<br>Feeding Station</h2>
+    <p>
+      Built by two 10-year-olds using recycled PVC pipes, cardboard, and a whole lot of heart ,
+      this colourful feeding station is designed to be installed in public spaces across Mumbai.
+      It's portable, low-cost, and built to make a difference.
+    </p>
+    <div class="pipe-features">
+      <div class="pipe-feat">
+        <div class="feat-icon">📷</div>
+        <div class="feat-text">Camera on Top</div>
+      </div>
+      <div class="pipe-feat">
+        <div class="feat-icon">♻️</div>
+        <div class="feat-text">Recycled Materials</div>
+      </div>
+      <div class="pipe-feat">
+        <div class="feat-icon">📦</div>
+        <div class="feat-text">Food Storage Pipe</div>
+      </div>
+      <div class="pipe-feat">
+        <div class="feat-icon">🚶</div>
+        <div class="feat-text">Portable Design</div>
+      </div>
+      <div class="pipe-feat">
+        <div class="feat-icon">💰</div>
+        <div class="feat-text">Ultra Low Cost</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-photos reveal">
+      <div class="photo-card photo-card-wide">
+        <img src="us working on it.png" alt="Anieka and Imara with their mentor Kaif working on the project" style="height:220px;object-fit:cover;width:100%;">
+        <div class="photo-label">🐾 Anieka, Imara & Mentor Kaif , working session</div>
+      </div>
+      <div class="photo-card">
+        <img src="Dogfeeder station.png" alt="The Pause for Paws food pipe" style="height:180px;object-fit:cover;width:100%;">
+        <div class="photo-label">🔧 The Feeding Station</div>
+      </div>
+      <div class="photo-card">
+        <img src="paw.png" alt="PAW laser-cut logo" style="height:180px;object-fit:cover;width:100%;">
+        <div class="photo-label">🏷️ Our PAW Nameplate</div>
+      </div>
+    </div>
+
+    <div class="about-text reveal">
+      <div class="section-label">👫 About Us</div>
+      <h2 class="section-title">Meet the Team Behind the Paws</h2>
+      <div class="about-origin">
+        <strong>Why we started:</strong> Every day, Anieka and Imara would pass stray dogs on the streets of Mumbai , hungry, ignored, and invisible. With over <strong>80 million stray dogs in India</strong> who don't get consistent food, they knew they had to do something. Something low-cost, something mobile, something that could actually work. So they built it. 🐾
+      </div>
+      <div class="team-cards">
+        <div class="team-card">
+          <div class="team-avatar">👧</div>
+          <div class="team-name">Anieka</div>
+          <div class="team-role">Co-Founder, Age 10</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👧</div>
+          <div class="team-name">Imara</div>
+          <div class="team-role">Co-Founder, Age 10</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👨</div>
+          <div class="team-name">Kaif</div>
+          <div class="team-role">Mentor & Guide</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADOPT CTA -->
+<section id="adopt">
+  <h2 reveal>Ready to Change<br>a Dog's Life? 🐾</h2>
+  <p>Every stray dog deserves a warm home. Scroll through the photos, find your match, and go meet them today. It's that simple.</p>
+  <a href="#dogs" class="adopt-btn">🐶 Find My Dog</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🐾 Pause for Paws</div>
+  <p>Made with <span class="footer-heart">❤️</span> by Anieka & Imara, age 10 · Mentored by Kaif · Mumbai, India</p>
+  <p style="margin-top:0.3rem;">Helping stray dogs find forever homes, one paw at a time.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Stagger reveal children
+  document.querySelectorAll('.dog-grid, .how-steps, .pipe-features, .team-cards, .mm-ring').forEach(parent => {
+    parent.querySelectorAll(':scope > *').forEach((child, i) => {
+      child.style.transitionDelay = `${i * 0.1}s`;
+      child.classList.add('reveal');
+      observer.observe(child);
+    });
+  });
+</script>
+</body>
+</html>
